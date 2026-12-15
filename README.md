@@ -1,5 +1,7 @@
 # PicoRead
 
+[![Responsible Maintenance](https://craigahobbs.github.io/responsible-maintenance/badge.svg)](https://craigahobbs.github.io/responsible-maintenance/)
+
 PicoRead turns a paper document into one you can listen to. Photograph its pages in order, and PicoRead reads their text
 and speaks it - all in your browser, on your device:
 
@@ -16,7 +18,7 @@ PicoRead's runtime dependencies are its family's: PicoOCR and PicoVox.
 
 ## Development
 
-PicoRead is a [javascript-build](https://github.com/craigahobbs/javascript-build#readme) package:
+PicoRead is developed using [javascript-build](https://github.com/craigahobbs/javascript-build#readme):
 
 ~~~
 make commit      # tests, lint, docs, 100% coverage - and PicoOCR's gate
