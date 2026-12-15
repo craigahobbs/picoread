@@ -24,6 +24,10 @@ USE_JSDOM := 1
 include Makefile.base
 
 
+# The maintainer's own packages are exempt from the minimum release age
+RELEASE_AGE_EXCLUDE := picoocr picovox
+
+
 # The service worker is linted too
 LINT_ARGS := $(LINT_ARGS) static/sw.js
 
