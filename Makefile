@@ -13,7 +13,6 @@ endef
 WGET_CMD = if command -v wget >/dev/null 2>&1; then wget -q -c $(1); else curl -f -Os $(1); fi
 $(eval $(call WGET, https://craigahobbs.github.io/javascript-build/Makefile.base))
 $(eval $(call WGET, https://craigahobbs.github.io/javascript-build/jsdoc.json))
-$(eval $(call WGET, https://craigahobbs.github.io/javascript-build/eslint.config.js))
 
 
 # The published site (make gh-pages) - the app (make app)
@@ -26,11 +25,11 @@ include Makefile.base
 
 
 # The service worker is linted too
-ESLINT_ARGS := $(ESLINT_ARGS) static/sw.js
+LINT_ARGS := $(LINT_ARGS) static/sw.js
 
 
 clean:
-	rm -rf Makefile.base jsdoc.json eslint.config.js
+	rm -rf Makefile.base jsdoc.json
 
 
 help:

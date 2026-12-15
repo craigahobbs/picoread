@@ -13,7 +13,7 @@ Local Makefile overrides:
 
 - `GHPAGES_SRC` - `build/app/`
 - `USE_JSDOM` - jsdom is a development dependency (the app's tests)
-- `ESLINT_ARGS` - also `static/sw.js`
+- `LINT_ARGS` - also `static/sw.js`
 - `commit` also depends on `app`
 
 Package-specific targets:
