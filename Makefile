@@ -19,6 +19,12 @@ $(eval $(call WGET, https://craigahobbs.github.io/javascript-build/jsdoc.json))
 GHPAGES_SRC := build/app/
 
 
+# The icon's PNGs (make icons) - the favicon's fallback, and the home screen's and the manifest's (full squares - the
+# system rounds them; the maskable one's icon at 80%, in Android's safe zone)
+ICONS_RENDERS := favicon-32:32:32:transparent apple-touch-icon:180:180:2f6f6a icon-192:192:192:2f6f6a \
+	icon-512:512:512:2f6f6a icon-maskable-512:512:410:2f6f6a
+
+
 # Include javascript-build
 USE_JSDOM := 1
 include Makefile.base
@@ -37,7 +43,7 @@ clean:
 
 
 help:
-	@echo '            [app|icons|run]'
+	@echo '            [app|run]'
 
 
 # The site, build/app/ - index.html and its icons and manifest (static/), the app (lib/), PicoOCR and PicoVox (each
@@ -83,25 +89,3 @@ export SERVICE_WORKER_SCRIPT
 .PHONY: run
 run: app
 	python3 -m http.server --directory build/app
-
-
-# The icon's PNGs (static/*.png - the home screen's, the manifest's, and the favicon's fallback), rendered from
-# static/icon.svg by headless Chrome (CHROME) - after changing the icon. The home screen's and the manifest's are full
-# squares (the system rounds them), the maskable one's icon at 80% (in Android's safe zone).
-CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
-ICON_RENDERS := favicon-32:32:32:transparent apple-touch-icon:180:180:%232f6f6a icon-192:192:192:%232f6f6a \
-	icon-512:512:512:%232f6f6a icon-maskable-512:512:410:%232f6f6a
-
-.PHONY: icons
-icons:
-	rm -rf build/icons
-	mkdir -p build/icons
-	cp static/icon.svg build/icons/
-	for RENDER in $(ICON_RENDERS); do \
-		NAME=`echo $$RENDER | cut -d: -f1`; SIZE=`echo $$RENDER | cut -d: -f2`; ICON=`echo $$RENDER | cut -d: -f3`; \
-		BACKGROUND=`echo $$RENDER | cut -d: -f4 | sed 's/%23/#/'`; \
-		printf '<!doctype html><html style="margin:0;background:%s"><body style="margin:0;width:%spx;height:%spx;display:grid;place-items:center"><img src="icon.svg" style="width:%spx;height:%spx;display:block"></body></html>' \
-			"$$BACKGROUND" $$SIZE $$SIZE $$ICON $$ICON > build/icons/$$NAME.html; \
-		"$(CHROME)" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=$$SIZE,$$SIZE \
-			--default-background-color=00000000 --screenshot=static/$$NAME.png "file://$(CURDIR)/build/icons/$$NAME.html"; \
-	done
