@@ -19,10 +19,8 @@ $(eval $(call WGET, https://craigahobbs.github.io/javascript-build/jsdoc.json))
 GHPAGES_SRC := build/app/
 
 
-# The icon's PNGs (make icons) - the favicon's fallback, and the home screen's and the manifest's (full squares - the
-# system rounds them; the maskable one's icon at 80%, in Android's safe zone)
-ICONS_RENDERS := favicon-32:32:32:transparent apple-touch-icon:180:180:2f6f6a icon-192:192:192:2f6f6a \
-	icon-512:512:512:2f6f6a icon-maskable-512:512:410:2f6f6a
+# The icon's PNGs (make icons)
+USE_ICONS := 1
 
 
 # Include javascript-build
